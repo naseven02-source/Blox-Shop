@@ -12,5 +12,5 @@ const SITE = {
   footer: "© Blox Shop\nເປີດບໍລິການທຸກວັນ",
   // ຊ່ອງທາງແຊັດ: ໃສ່ເບີ WhatsApp (ມີລະຫັດປະເທດ ບໍ່ມີ +) ຫຼື ລິ້ງແຊັດອື່ນ
   whatsapp: "",                 // ເຊັ່ນ 8562012345678
-  chatUrl: "https://m.me/yourpage" // ໃຊ້ເມື່ອບໍ່ໄດ້ໃສ່ whatsapp
+  chatUrl: "https://www.facebook.com/share/194FRaXuCR/" // ໃຊ້ເມື່ອບໍ່ໄດ້ໃສ່ whatsapp
 };
