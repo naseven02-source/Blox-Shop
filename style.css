@@ -64,3 +64,10 @@ label { font-size: 12px; color: #bcd9f5; }
 .row > * { flex: 1; }
 .btn.ghost { background: transparent; border: 1px solid rgba(160,210,255,.4); }
 .btn.sm { padding: 8px; font-size: 13px; }
+.price .old {
+  color: #e57f9a;
+  font-size: 16px;
+  font-weight: 500;
+  margin-left: 8px;
+  text-decoration: line-through;
+          }
