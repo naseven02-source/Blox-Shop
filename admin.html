@@ -64,9 +64,14 @@
           <textarea id="pDescr" rows="2"></textarea>
 
           <div class="row">
-            <div>
-              <label>ລາຄາ (₭)</label>
+                        <div>
+              <label>ລາຄາຂາຍ (₭)</label>
               <input id="pPrice" type="number" min="0">
+            </div>
+
+            <div>
+              <label>ລາຄາເກົ່າ (₭)</label>
+              <input id="pOld" type="number" min="0" placeholder="ຫວ່າງ = ບໍ່ລົດ">
             </div>
 
             <div>
@@ -403,6 +408,7 @@
     }
 
     function resetP() {
+      $("pOld").value = "";
       editP = null;
 
       $("pFormTitle").textContent = "ເພີ່ມສິນຄ້າ";
@@ -435,6 +441,7 @@
       $("pName").value = x.name;
       $("pDescr").value = x.descr || "";
       $("pPrice").value = x.price;
+      $("pOld").value = x.old_price || "";
       $("pStock").value = x.stock;
       $("pSold").value = x.sold;
       $("pType").value = x.type || "id";
@@ -467,6 +474,7 @@
         name: $("pName").value.trim(),
         descr: $("pDescr").value.trim(),
         price: Number($("pPrice").value) || 0,
+        old_price: Number($("pOld").value) || null,
         stock: Number($("pStock").value) || 0,
         sold: Number($("pSold").value) || 0,
         type: $("pType").value,
