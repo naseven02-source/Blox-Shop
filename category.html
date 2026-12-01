@@ -132,7 +132,9 @@
             '<div class="ctitle">' + esc(q.name) +
               '<span class="tag">' + (q.type === "topup" ? "ເຕີມເກມ" : "ໄອດີ") + "</span></div>" +
             '<div class="ccount">' + esc(q.descr) + "</div>" +
-            '<div class="price">' + fmt(q.price) + "</div>" +
+            '<div class="price">' + fmt(q.price) +
+  (q.old_price && q.old_price > q.price ? ' <s class="old">' + fmt(q.old_price) + "</s>" : "") +
+"</div>" +
             '<div class="ccount">ເຫຼືອ ' + (q.stock || 0) + " · ຂາຍແລ້ວ " + (q.sold || 0) + "</div>" +
             '<button class="btn' + (out ? " off" : "") + '">' + (out ? "ໝົດແລ້ວ" : "ສັ່ງຊື້") + "</button>";
           if (!out) d.querySelector("button").onclick = function () { openM(q); };
