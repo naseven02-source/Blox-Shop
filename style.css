@@ -70,4 +70,119 @@ label { font-size: 12px; color: #bcd9f5; }
   font-weight: 500;
   margin-left: 8px;
   text-decoration: line-through;
-          }
+}
+
+/* ===== Blox Shop Red Stepper ===== */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0;
+  padding: 12px;
+  border-radius: 20px;
+  background: #0C1124;
+  border: 1px solid rgba(239,68,68,.18);
+}
+
+.st-btn {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #fff;
+  background: #252D45;
+  transition:
+    transform .25s cubic-bezier(.34,1.56,.64,1),
+    background .2s,
+    opacity .2s;
+}
+
+.st-btn svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* ປຸ່ມເພີ່ມສີແດງ */
+.st-btn.plus {
+  background: linear-gradient(145deg,#FF5C68,#DC2626);
+  color: #fff;
+  box-shadow: 0 5px 16px rgba(239,68,68,.32);
+  border: none;
+}
+
+.st-btn:active:not(:disabled) {
+  transform: scale(.86);
+}
+
+.st-btn:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ຕົວເລກ */
+.st-num {
+  position: relative;
+  width: 64px;
+  height: 44px;
+  overflow: hidden;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.st-num span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.in-up {
+  animation: stInUp .3s ease-out both;
+}
+.out-up {
+  animation: stOutUp .3s ease-out both;
+}
+.in-down {
+  animation: stInDown .3s ease-out both;
+}
+.out-down {
+  animation: stOutDown .3s ease-out both;
+}
+
+@keyframes stInUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes stOutUp {
+  to { transform: translateY(-100%); opacity: 0; }
+}
+
+@keyframes stInDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes stOutDown {
+  to { transform: translateY(100%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-btn { transition: none; }
+  .in-up,.out-up,.in-down,.out-down {
+    animation-duration: .01ms;
+  }
+}
