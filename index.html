@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="lo">
 <head>
@@ -5,8 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blox Shop</title>
   <link rel="stylesheet" href="style.css" />
+
   <style>
     body { background: #0b0b14; }
+
     body::before {
       content: "";
       position: fixed;
@@ -16,8 +19,186 @@
         linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
         url("1795400790146.jpg") center / cover no-repeat;
     }
+
+    /* ===== SALES DASHBOARD ===== */
+    .sales-dashboard {
+      margin-top: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .sales-card {
+      background: rgba(14,26,50,.78);
+      border: 1px solid rgba(239,68,68,.28);
+      border-radius: 16px;
+      padding: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,.18);
+    }
+
+    .sales-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sales-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .sales-sub {
+      font-size: 11px;
+      color: #aab4c8;
+      margin-top: 4px;
+    }
+
+    .sales-live {
+      font-size: 10px;
+      color: #fca5a5;
+      border: 1px solid rgba(239,68,68,.35);
+      background: rgba(239,68,68,.1);
+      padding: 4px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .sales-total {
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sales-caption {
+      color: #aab4c8;
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .sales-chart {
+      width: 100%;
+      height: 125px;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-line {
+      fill: none;
+      stroke: #ef4444;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawLine 2s ease forwards;
+    }
+
+    .chart-area {
+      opacity: 0;
+      animation: areaFade 1.5s ease 1s forwards;
+    }
+
+    .chart-dot {
+      fill: #fff;
+      stroke: #ef4444;
+      stroke-width: 3;
+      animation: dotPulse 1.4s infinite;
+    }
+
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes areaFade {
+      to { opacity: .18; }
+    }
+
+    @keyframes dotPulse {
+      0%,100% { opacity: 1; }
+      50% { opacity: .35; }
+    }
+
+    .chart-empty {
+      height: 125px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9ca3af;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .sales-ticker {
+      margin-top: 12px;
+      background: rgba(10,18,36,.85);
+      border: 1px solid rgba(239,68,68,.25);
+      border-radius: 12px;
+      padding: 10px 0;
+      overflow: hidden;
+    }
+
+    .ticker-label {
+      font-size: 11px;
+      color: #fca5a5;
+      padding: 0 12px 8px;
+      font-weight: bold;
+    }
+
+    .ticker-window {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 28s linear infinite;
+    }
+
+    .ticker-group {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 18px;
+      font-size: 11px;
+      color: #e5e7eb;
+    }
+
+    .ticker-item b {
+      color: #fca5a5;
+    }
+
+    .ticker-sep {
+      color: #ef4444;
+      opacity: .7;
+    }
+
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .chart-line, .chart-area, .chart-dot, .ticker-track {
+        animation: none;
+      }
+      .chart-line { stroke-dashoffset: 0; }
+      .chart-area { opacity: .18; }
+    }
   </style>
 </head>
+
 <body>
   <div id="snow"></div>
 
@@ -26,7 +207,9 @@
   </div>
 
   <a class="fab" id="fab" href="#" target="_blank" aria-label="ແຊັດກັບຮ້ານ">
-    <svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.6 6.7V22l3.3-1.8c.9.2 1.9.4 3.1.4 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg>
+    <svg viewBox="0 0 24 24">
+      <path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.6 6.7V22l3.3-1.8c.9.2 1.9.4 3.1.4 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/>
+    </svg>
   </a>
 
   <div class="wrap">
@@ -39,6 +222,47 @@
       <div class="stat"><b id="sCat">-</b><span>ໝວດ</span></div>
       <div class="stat"><b id="sProd">-</b><span>ສິນຄ້າພ້ອມຂາຍ</span></div>
       <div class="stat"><b id="sSold">-</b><span>ຂາຍແລ້ວ</span></div>
+    </div>
+
+    <!-- SALES DASHBOARD -->
+    <div class="sales-dashboard">
+
+      <div class="sales-card">
+        <div class="sales-head">
+          <div>
+            <div class="sales-title">ຍອດຂາຍທັງໝົດ</div>
+            <div class="sales-sub">ຈຳນວນສິນຄ້າທີ່ຂາຍໄດ້</div>
+          </div>
+          <span class="sales-live">● LIVE</span>
+        </div>
+
+        <div class="sales-total" id="salesCounter">0</div>
+        <div class="sales-caption">ລາຍການທີ່ຂາຍແລ້ວ</div>
+      </div>
+
+      <div class="sales-card">
+        <div class="sales-head">
+          <div>
+            <div class="sales-title">ສະຖິຕິການຂາຍ</div>
+            <div class="sales-sub">ຍອດຂາຍຕາມວັນທີ</div>
+          </div>
+          <span class="sales-live">SALES CHART</span>
+        </div>
+
+        <div id="salesChartBox">
+          <div class="chart-empty">ກຳລັງໂຫຼດກຣາຟ...</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="sales-ticker">
+      <div class="ticker-label">● ປະຫວັດການຂາຍລ່າສຸດ</div>
+      <div class="ticker-window">
+        <div class="ticker-track" id="tickerTrack">
+          <div class="ticker-item">ກຳລັງໂຫຼດປະຫວັດການຂາຍ...</div>
+        </div>
+      </div>
     </div>
 
     <h3 class="sec" id="secTitle"></h3>
@@ -55,39 +279,55 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="site.js"></script>
+
   <script>
-    const $ = function (id) { return document.getElementById(id); };
+    const $ = function (id) {
+      return document.getElementById(id);
+    };
 
     function startTyper(TITLE) {
       const el = $("typer");
       el.innerHTML = "";
       const t = document.createTextNode("");
       const cur = document.createElement("span");
-      cur.className = "cursor"; cur.textContent = "|";
-      el.appendChild(t); el.appendChild(cur);
+      cur.className = "cursor";
+      cur.textContent = "|";
+      el.appendChild(t);
+      el.appendChild(cur);
+
       let i = 0, del = false;
+
       function tick() {
         if (!del) {
-          i++; t.textContent = TITLE.slice(0, i);
-          if (i >= TITLE.length) { del = true; return setTimeout(tick, 2800); }
+          i++;
+          t.textContent = TITLE.slice(0, i);
+          if (i >= TITLE.length) {
+            del = true;
+            return setTimeout(tick, 2800);
+          }
           setTimeout(tick, 110);
         } else {
-          i--; t.textContent = TITLE.slice(0, i);
-          if (i <= 0) { del = false; return setTimeout(tick, 700); }
+          i--;
+          t.textContent = TITLE.slice(0, i);
+          if (i <= 0) {
+            del = false;
+            return setTimeout(tick, 700);
+          }
           setTimeout(tick, 30);
         }
       }
       tick();
     }
 
-    // ===== ສິນຄ້າເຕີມເກມ (ບໍ່ໃຊ້ Supabase) =====
-    // img = ຊື່ໄຟລ໌ຮູບແບນເນີ ຖ້າບໍ່ມີໄຟລ໌ ຈະບໍ່ສະແດງຮູບ
+    // ===== ສິນຄ້າເຕີມເກມ =====
     const GAMES = [
-      { name: "Robux",     descr: "ເຕີມ Robux", link: "robux.html",    img: "1795482900867.jpg" },
+      { name: "Robux", descr: "ເຕີມ Robux", link: "robux.html", img: "1795482900867.jpg" },
       { name: "Free Fire", descr: "ເຕີມເພັດ Free Fire", link: "freefire.html", img: "1795497099794.jpg" }
     ];
+
     function drawGames() {
       const box = $("games");
+
       GAMES.forEach(function (g) {
         const d = document.createElement("div");
         d.className = "cat";
@@ -100,44 +340,227 @@
       });
     }
 
+    // KPI Counter
+    function animateCounter(target) {
+      const el = $("salesCounter");
+      const duration = 1200;
+      const start = performance.now();
+
+      function frame(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const value = Math.floor(target * progress);
+        el.textContent = value.toLocaleString("en-US");
+
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // SALES TICKER
+    function drawTicker(rows) {
+      const track = $("tickerTrack");
+
+      if (!rows.length) {
+        track.innerHTML =
+          '<div class="ticker-item">ຍັງບໍ່ມີປະຫວັດການຂາຍ</div>';
+        return;
+      }
+
+      const items = rows.map(function (x) {
+        const date = new Date(x.sold_at);
+        const dateText = date.toLocaleString("lo-LA", {
+          day: "2-digit",
+          month: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        return '<div class="ticker-item">' +
+          '<b>' + esc(x.product_name) + '</b>' +
+          '<span>×' + Number(x.quantity) + '</span>' +
+          '<span>' + dateText + '</span>' +
+          '<span class="ticker-sep">◆</span>' +
+          '</div>';
+      }).join("");
+
+      track.innerHTML =
+        '<div class="ticker-group">' + items + '</div>' +
+        '<div class="ticker-group" aria-hidden="true">' + items + '</div>';
+    }
+
+    // LINE CHART
+    function drawChart(rows) {
+      const box = $("salesChartBox");
+
+      if (!rows.length) {
+        box.innerHTML =
+          '<div class="chart-empty">ຍັງບໍ່ມີຂໍ້ມູນການຂາຍ<br>ກຣາຟຈະສະແດງຫຼັງມີການຂາຍ</div>';
+        return;
+      }
+
+      const days = {};
+
+      rows.forEach(function (x) {
+        const d = new Date(x.sold_at);
+        const key = d.getFullYear() + "-" +
+          String(d.getMonth() + 1).padStart(2, "0") + "-" +
+          String(d.getDate()).padStart(2, "0");
+
+        days[key] = (days[key] || 0) + Number(x.quantity || 0);
+      });
+
+      const labels = Object.keys(days).sort();
+      const values = labels.map(function (k) {
+        return days[k];
+      });
+
+      const max = Math.max.apply(null, values) || 1;
+      const width = 320;
+      const height = 125;
+      const pad = 12;
+
+      const points = values.map(function (v, i) {
+        const x = pad + (values.length === 1 ? 0 :
+          i * (width - pad * 2) / (values.length - 1));
+        const y = height - pad - (v / max) * (height - pad * 2);
+        return { x: x, y: y };
+      });
+
+      const path = points.map(function (p, i) {
+        return (i ? "L" : "M") + p.x + " " + p.y;
+      }).join(" ");
+
+      const area = path +
+        " L " + points[points.length - 1].x + " " + (height - pad) +
+        " L " + points[0].x + " " + (height - pad) + " Z";
+
+      const last = points[points.length - 1];
+
+      box.innerHTML =
+        '<svg class="sales-chart" viewBox="0 0 320 125" preserveAspectRatio="none">' +
+          '<defs>' +
+            '<linearGradient id="salesGradient" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#ef4444" stop-opacity=".8"/>' +
+              '<stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<path class="chart-area" d="' + area + '" fill="url(#salesGradient)"/>' +
+          '<path class="chart-line" d="' + path + '"/>' +
+          '<circle class="chart-dot" cx="' + last.x + '" cy="' + last.y + '" r="4"/>' +
+        '</svg>' +
+        '<div class="sales-sub">ຂໍ້ມູນຈາກປະຫວັດການຂາຍ ' +
+        labels.length + ' ວັນ</div>';
+    }
+
+    async function loadSales(totalSold) {
+      animateCounter(totalSold);
+
+      const r = await db.from("sales_history")
+        .select("product_name,quantity,unit_price,sold_at")
+        .order("sold_at", { ascending: false })
+        .limit(100);
+
+      if (r.error) {
+        drawTicker([]);
+        $("tickerTrack").innerHTML =
+          '<div class="ticker-item">ບໍ່ສາມາດໂຫຼດປະຫວັດການຂາຍ</div>';
+        $("salesChartBox").innerHTML =
+          '<div class="chart-empty">ບໍ່ສາມາດໂຫຼດກຣາຟໄດ້</div>';
+        console.error(r.error);
+        return;
+      }
+
+      const rows = r.data || [];
+      drawTicker(rows);
+      drawChart(rows.reverse());
+    }
+
     async function boot() {
       setupCommon();
       drawGames();
+
       $("heroSub").textContent = SITE.heroSub;
       $("secTitle").textContent = SITE.secTitle;
       $("secSub").textContent = SITE.secSub;
       $("foot").textContent = SITE.footer;
+
       startTyper(SITE.heroTitle);
 
       const msg = $("catMsg");
-      if (!db) { msg.textContent = "ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ config.js"; return; }
+
+      if (!db) {
+        msg.textContent = "ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ config.js";
+        return;
+      }
+
       try {
-        const c = await db.from("categories").select("*").order("sort").order("created_at");
+        const c = await db.from("categories")
+          .select("*").order("sort").order("created_at");
+
         const p = await db.from("products").select("*");
-        if (c.error || p.error) { msg.textContent = "ໂຫຼດຂໍ້ມູນບໍ່ໄດ້ ລອງໃໝ່ພາຍຫຼັງ"; return; }
-        if (!c.data.length) { msg.textContent = "ຍັງບໍ່ມີໝວດສິນຄ້າ"; return; }
+
+        if (c.error || p.error) {
+          msg.textContent = "ໂຫຼດຂໍ້ມູນບໍ່ໄດ້ ລອງໃໝ່ພາຍຫຼັງ";
+          return;
+        }
+
+        if (!c.data.length) {
+          msg.textContent = "ຍັງບໍ່ມີໝວດສິນຄ້າ";
+          return;
+        }
+
         msg.style.display = "none";
 
-        const vis = p.data.filter(function (q) { return !q.hidden; });
+        const vis = p.data.filter(function (q) {
+          return !q.hidden;
+        });
+
         $("sCat").textContent = c.data.length;
-        $("sProd").textContent = vis.filter(function (q) { return q.stock > 0; }).length;
-        $("sSold").textContent = p.data.reduce(function (s, q) { return s + (q.sold || 0); }, 0);
+
+        $("sProd").textContent = vis.filter(function (q) {
+          return q.stock > 0;
+        }).length;
+
+        const totalSold = p.data.reduce(function (s, q) {
+          return s + (Number(q.sold) || 0);
+        }, 0);
+
+        $("sSold").textContent = totalSold.toLocaleString("en-US");
+
+        // Load KPI, chart and ticker
+        await loadSales(totalSold);
 
         const box = $("cats");
+
         c.data.forEach(function (x) {
-          const n = vis.filter(function (q) { return String(q.category_id) === String(x.id); }).length;
+          const n = vis.filter(function (q) {
+            return String(q.category_id) === String(x.id);
+          }).length;
+
           const d = document.createElement("div");
           d.className = "cat";
+
           d.innerHTML =
-            '<div class="ban"><img src="' + esc(x.img) + '" alt="' + esc(x.name) + '" /></div>' +
+            '<div class="ban"><img src="' + esc(x.img) +
+            '" alt="' + esc(x.name) + '" /></div>' +
             '<div class="ctitle">' + esc(x.name) + "</div>" +
-            '<div class="ccount">' + esc(x.descr) + " · ມີສິນຄ້າ " + n + " ລາຍການ</div>" +
-            '<a href="category.html?c=' + esc(x.id) + '">ສິນຄ້າທັງໝົດ</a>';
+            '<div class="ccount">' + esc(x.descr) +
+            " · ມີສິນຄ້າ " + n + " ລາຍການ</div>" +
+            '<a href="category.html?c=' + esc(x.id) +
+            '">ສິນຄ້າທັງໝົດ</a>';
+
           box.appendChild(d);
         });
-      } catch (e) { msg.textContent = "ໂຫຼດຂໍ້ມູນບໍ່ໄດ້ ລອງໃໝ່ພາຍຫຼັງ"; }
+
+      } catch (e) {
+        msg.textContent = "ໂຫຼດຂໍ້ມູນບໍ່ໄດ້ ລອງໃໝ່ພາຍຫຼັງ";
+        console.error(e);
+      }
     }
+
     boot();
   </script>
-</>
+</body>
 </html>
