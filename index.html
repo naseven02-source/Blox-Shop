@@ -80,59 +80,6 @@
       margin-top: 5px;
     }
 
-    .sales-chart {
-      width: 100%;
-      height: 125px;
-      display: block;
-      overflow: visible;
-    }
-
-    .chart-line {
-      fill: none;
-      stroke: #ef4444;
-      stroke-width: 2.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 1000;
-      stroke-dashoffset: 1000;
-      animation: drawLine 2s ease forwards;
-    }
-
-    .chart-area {
-      opacity: 0;
-      animation: areaFade 1.5s ease 1s forwards;
-    }
-
-    .chart-dot {
-      fill: #fff;
-      stroke: #ef4444;
-      stroke-width: 3;
-      animation: dotPulse 1.4s infinite;
-    }
-
-    @keyframes drawLine {
-      to { stroke-dashoffset: 0; }
-    }
-
-    @keyframes areaFade {
-      to { opacity: .18; }
-    }
-
-    @keyframes dotPulse {
-      0%,100% { opacity: 1; }
-      50% { opacity: .35; }
-    }
-
-    .chart-empty {
-      height: 125px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #9ca3af;
-      font-size: 12px;
-      text-align: center;
-    }
-
     .sales-ticker {
       margin-top: 12px;
       background: rgba(10,18,36,.85);
@@ -190,11 +137,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .chart-line, .chart-area, .chart-dot, .ticker-track {
+      .ticker-track {
         animation: none;
       }
-      .chart-line { stroke-dashoffset: 0; }
-      .chart-area { opacity: .18; }
     }
   </style>
 </head>
@@ -238,20 +183,6 @@
 
         <div class="sales-total" id="salesCounter">0</div>
         <div class="sales-caption">ລາຍການທີ່ຂາຍແລ້ວ</div>
-      </div>
-
-      <div class="sales-card">
-        <div class="sales-head">
-          <div>
-            <div class="sales-title">ສະຖິຕິການຂາຍ</div>
-            <div class="sales-sub">ຍອດຂາຍຕາມວັນທີ</div>
-          </div>
-          <span class="sales-live">SALES CHART</span>
-        </div>
-
-        <div id="salesChartBox">
-          <div class="chart-empty">ກຳລັງໂຫຼດກຣາຟ...</div>
-        </div>
       </div>
 
     </div>
@@ -390,70 +321,6 @@
         '<div class="ticker-group" aria-hidden="true">' + items + '</div>';
     }
 
-    // LINE CHART
-    function drawChart(rows) {
-      const box = $("salesChartBox");
-
-      if (!rows.length) {
-        box.innerHTML =
-          '<div class="chart-empty">ຍັງບໍ່ມີຂໍ້ມູນການຂາຍ<br>ກຣາຟຈະສະແດງຫຼັງມີການຂາຍ</div>';
-        return;
-      }
-
-      const days = {};
-
-      rows.forEach(function (x) {
-        const d = new Date(x.sold_at);
-        const key = d.getFullYear() + "-" +
-          String(d.getMonth() + 1).padStart(2, "0") + "-" +
-          String(d.getDate()).padStart(2, "0");
-
-        days[key] = (days[key] || 0) + Number(x.quantity || 0);
-      });
-
-      const labels = Object.keys(days).sort();
-      const values = labels.map(function (k) {
-        return days[k];
-      });
-
-      const max = Math.max.apply(null, values) || 1;
-      const width = 320;
-      const height = 125;
-      const pad = 12;
-
-      const points = values.map(function (v, i) {
-        const x = pad + (values.length === 1 ? 0 :
-          i * (width - pad * 2) / (values.length - 1));
-        const y = height - pad - (v / max) * (height - pad * 2);
-        return { x: x, y: y };
-      });
-
-      const path = points.map(function (p, i) {
-        return (i ? "L" : "M") + p.x + " " + p.y;
-      }).join(" ");
-
-      const area = path +
-        " L " + points[points.length - 1].x + " " + (height - pad) +
-        " L " + points[0].x + " " + (height - pad) + " Z";
-
-      const last = points[points.length - 1];
-
-      box.innerHTML =
-        '<svg class="sales-chart" viewBox="0 0 320 125" preserveAspectRatio="none">' +
-          '<defs>' +
-            '<linearGradient id="salesGradient" x1="0" y1="0" x2="0" y2="1">' +
-              '<stop offset="0%" stop-color="#ef4444" stop-opacity=".8"/>' +
-              '<stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>' +
-            '</linearGradient>' +
-          '</defs>' +
-          '<path class="chart-area" d="' + area + '" fill="url(#salesGradient)"/>' +
-          '<path class="chart-line" d="' + path + '"/>' +
-          '<circle class="chart-dot" cx="' + last.x + '" cy="' + last.y + '" r="4"/>' +
-        '</svg>' +
-        '<div class="sales-sub">ຂໍ້ມູນຈາກປະຫວັດການຂາຍ ' +
-        labels.length + ' ວັນ</div>';
-    }
-
     async function loadSales(totalSold) {
       animateCounter(totalSold);
 
@@ -466,15 +333,12 @@
         drawTicker([]);
         $("tickerTrack").innerHTML =
           '<div class="ticker-item">ບໍ່ສາມາດໂຫຼດປະຫວັດການຂາຍ</div>';
-        $("salesChartBox").innerHTML =
-          '<div class="chart-empty">ບໍ່ສາມາດໂຫຼດກຣາຟໄດ້</div>';
         console.error(r.error);
         return;
       }
 
       const rows = r.data || [];
       drawTicker(rows);
-      drawChart(rows.reverse());
     }
 
     async function boot() {
@@ -529,7 +393,7 @@
 
         $("sSold").textContent = totalSold.toLocaleString("en-US");
 
-        // Load KPI, chart and ticker
+        // Load KPI and ticker
         await loadSales(totalSold);
 
         const box = $("cats");
