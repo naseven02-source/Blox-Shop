@@ -8,7 +8,6 @@
   <title>ຫຼັງບ້ານ - Blox Shop</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
   <div class="top">
@@ -19,40 +18,25 @@
   </div>
 
   <div class="wrap">
-
-    <!-- LOGIN -->
     <div class="cat" id="loginBox">
       <h4 style="margin-top:0">ເຂົ້າສູ່ລະບົບ</h4>
-
       <label>ອີເມວ</label>
       <input id="em" type="email">
-
       <label>ລະຫັດຜ່ານ</label>
       <input id="pw" type="password">
-
-      <button class="btn" id="loginBtn">
-        ເຂົ້າສູ່ລະບົບ
-      </button>
-
+      <button class="btn" id="loginBtn">ເຂົ້າສູ່ລະບົບ</button>
       <div class="msg" id="lmsg"></div>
     </div>
 
-    <!-- ADMIN APP -->
     <div id="app" style="display:none">
-
       <div class="row" style="margin-bottom:12px">
         <button class="btn sm" id="tabP">ສິນຄ້າ</button>
         <button class="btn sm ghost" id="tabC">ໝວດ</button>
       </div>
 
-      <!-- PRODUCTS -->
       <div id="pSec">
-
         <div class="cat">
-
-          <h4 id="pFormTitle" style="margin-top:0">
-            ເພີ່ມສິນຄ້າ
-          </h4>
+          <h4 id="pFormTitle" style="margin-top:0">ເພີ່ມສິນຄ້າ</h4>
 
           <label>ໝວດ</label>
           <select id="pCat"></select>
@@ -64,21 +48,18 @@
           <textarea id="pDescr" rows="2"></textarea>
 
           <div class="row">
-                        <div>
+            <div>
               <label>ລາຄາຂາຍ (₭)</label>
               <input id="pPrice" type="number" min="0">
             </div>
-
             <div>
               <label>ລາຄາເກົ່າ (₭)</label>
               <input id="pOld" type="number" min="0" placeholder="ຫວ່າງ = ບໍ່ລົດ">
             </div>
-
             <div>
               <label>ສະຕັອກ</label>
               <input id="pStock" type="number" min="0">
             </div>
-
             <div>
               <label>ຂາຍແລ້ວ</label>
               <input id="pSold" type="number" min="0">
@@ -95,35 +76,21 @@
           <input id="pImg" placeholder="https://...">
 
           <label>
-            <input id="pHidden" type="checkbox"
-              style="width:auto;margin-right:6px">
+            <input id="pHidden" type="checkbox" style="width:auto;margin-right:6px">
             ເຊື່ອງສິນຄ້ານີ້
           </label>
 
           <div class="row" style="margin-top:10px">
-            <button class="btn ghost" id="pReset">
-              ລ້າງຟອມ
-            </button>
-
-            <button class="btn" id="pSave">
-              ບັນທຶກ
-            </button>
+            <button class="btn ghost" id="pReset">ລ້າງຟອມ</button>
+            <button class="btn" id="pSave">ບັນທຶກ</button>
           </div>
-
         </div>
-
         <div id="pList"></div>
-
       </div>
 
-      <!-- CATEGORIES -->
       <div id="cSec" style="display:none">
-
         <div class="cat">
-
-          <h4 id="cFormTitle" style="margin-top:0">
-            ເພີ່ມໝວດ
-          </h4>
+          <h4 id="cFormTitle" style="margin-top:0">ເພີ່ມໝວດ</h4>
 
           <label>ຊື່ໝວດ</label>
           <input id="cName">
@@ -138,32 +105,20 @@
           <input id="cSort" type="number" value="0">
 
           <div class="row">
-            <button class="btn ghost" id="cReset">
-              ລ້າງຟອມ
-            </button>
-
-            <button class="btn" id="cSave">
-              ບັນທຶກ
-            </button>
+            <button class="btn ghost" id="cReset">ລ້າງຟອມ</button>
+            <button class="btn" id="cSave">ບັນທຶກ</button>
           </div>
-
         </div>
-
         <div id="cList"></div>
-
       </div>
-
     </div>
   </div>
 
-  <!-- LIBRARIES: ຢ່າສັບປ່ຽນລຳດັບ -->
   <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="site.js"></script>
 
-  <!-- ADMIN JAVASCRIPT -->
   <script>
-
     const $ = function(id) {
       return document.getElementById(id);
     };
@@ -173,7 +128,6 @@
     let editP = null;
     let editC = null;
 
-    // ສະແດງໜ້າ
     function show(on) {
       $("loginBox").style.display = on ? "none" : "block";
       $("app").style.display = on ? "block" : "none";
@@ -206,7 +160,6 @@
     // LOGOUT
     $("logout").onclick = async function(e) {
       e.preventDefault();
-
       await db.auth.signOut();
       show(false);
     };
@@ -215,7 +168,6 @@
     $("tabP").onclick = function() {
       $("pSec").style.display = "block";
       $("cSec").style.display = "none";
-
       $("tabP").classList.remove("ghost");
       $("tabC").classList.add("ghost");
     };
@@ -223,29 +175,21 @@
     $("tabC").onclick = function() {
       $("pSec").style.display = "none";
       $("cSec").style.display = "block";
-
       $("tabC").classList.remove("ghost");
       $("tabP").classList.add("ghost");
     };
 
     // LOAD DATA
     async function loadAll() {
-      const c = await db
-        .from("categories")
-        .select("*")
-        .order("sort")
-        .order("created_at");
+      const c = await db.from("categories")
+        .select("*").order("sort").order("created_at");
 
-      const p = await db
-        .from("products")
-        .select("*")
-        .order("created_at", { ascending: false });
+      const p = await db.from("products")
+        .select("*").order("created_at", { ascending: false });
 
       if (c.error || p.error) {
-        alert(
-          "ໂຫຼດຂໍ້ມູນບໍ່ໄດ້: " +
-          (c.error || p.error).message
-        );
+        alert("ໂຫຼດຂໍ້ມູນບໍ່ໄດ້: " +
+          (c.error || p.error).message);
         return;
       }
 
@@ -261,41 +205,28 @@
       drawProds();
     }
 
-    // =========================
     // CATEGORIES
-    // =========================
-
     function drawCats() {
       $("cList").innerHTML = cats.map(function(x) {
-
         return '<div class="cat">' +
           '<div class="ctitle">' + esc(x.name) + '</div>' +
-
-          '<div class="ccount">' +
-          esc(x.descr) +
-          " · ລຳດັບ " + x.sort +
-          '</div>' +
-
+          '<div class="ccount">' + esc(x.descr) +
+          " · ລຳດັບ " + x.sort + '</div>' +
           '<div class="row">' +
           '<button class="btn sm" onclick="editCat(\'' +
           x.id + '\')">ແກ້ໄຂ</button>' +
-
           '<button class="btn sm ghost" onclick="delCat(\'' +
           x.id + '\')">ລຶບ</button>' +
           '</div></div>';
-
       }).join("");
     }
 
     function resetC() {
       editC = null;
-
       $("cFormTitle").textContent = "ເພີ່ມໝວດ";
-
       ["cName", "cDescr", "cImg"].forEach(function(i) {
         $(i).value = "";
       });
-
       $("cSort").value = 0;
     }
 
@@ -305,41 +236,30 @@
       const x = cats.find(function(q) {
         return String(q.id) === String(id);
       });
-
       if (!x) return;
 
       editC = x.id;
-
       $("cFormTitle").textContent = "ແກ້ໄຂໝວດ";
-
       $("cName").value = x.name;
       $("cDescr").value = x.descr || "";
       $("cImg").value = x.img || "";
       $("cSort").value = x.sort || 0;
-
       window.scrollTo(0, 0);
     };
 
     window.delCat = async function(id) {
-      if (!confirm("ລຶບໝວດນີ້? ສິນຄ້າໃນໝວດຈະຖືກລຶບນຳ")) {
-        return;
-      }
+      if (!confirm("ລຶບໝວດນີ້? ສິນຄ້າໃນໝວດຈະຖືກລຶບນຳ")) return;
 
-      const r = await db
-        .from("categories")
-        .delete()
-        .eq("id", id);
+      const r = await db.from("categories").delete().eq("id", id);
 
       if (r.error) {
         alert(r.error.message);
         return;
       }
-
       loadAll();
     };
 
     $("cSave").onclick = async function() {
-
       const row = {
         name: $("cName").value.trim(),
         descr: $("cDescr").value.trim(),
@@ -365,26 +285,17 @@
       loadAll();
     };
 
-    // =========================
     // PRODUCTS
-    // =========================
-
     function drawProds() {
       $("pList").innerHTML = prods.map(function(x) {
-
         const c = cats.find(function(q) {
           return String(q.id) === String(x.category_id);
         });
 
         return '<div class="cat">' +
-
           '<div class="ctitle">' +
           esc(x.name) +
-
-          (x.hidden
-            ? '<span class="tag">ເຊື່ອງ</span>'
-            : "") +
-
+          (x.hidden ? '<span class="tag">ເຊື່ອງ</span>' : '') +
           '</div>' +
 
           '<div class="ccount">' +
@@ -394,23 +305,97 @@
           " · ຂາຍ " + x.sold +
           '</div>' +
 
-          '<div class="row">' +
+          '<div class="row" style="margin-top:8px">' +
+          '<button class="btn sm ghost" onclick="changeStock(\'' +
+          x.id + '\',-1)">-1 Stock</button>' +
 
+          '<button class="btn sm" onclick="changeStock(\'' +
+          x.id + '\',1)">+1 Stock</button>' +
+
+          '<button class="btn sm" onclick="changeSold(\'' +
+          x.id + '\')">+1 Sold</button>' +
+          '</div>' +
+
+          '<div class="row" style="margin-top:8px">' +
           '<button class="btn sm" onclick="editProd(\'' +
           x.id + '\')">ແກ້ໄຂ</button>' +
 
           '<button class="btn sm ghost" onclick="delProd(\'' +
           x.id + '\')">ລຶບ</button>' +
-
           '</div></div>';
-
       }).join("");
     }
+
+    // CHANGE STOCK
+    window.changeStock = async function(id, amount) {
+      const x = prods.find(function(q) {
+        return String(q.id) === String(id);
+      });
+      if (!x) return;
+
+      const current = Number(x.stock) || 0;
+      const next = current + amount;
+
+      if (next < 0) {
+        alert("Stock ບໍ່ສາມາດຕິດລົບໄດ້");
+        return;
+      }
+
+      const r = await db.from("products")
+        .update({ stock: next }).eq("id", id);
+
+      if (r.error) {
+        alert(r.error.message);
+        return;
+      }
+      await loadAll();
+    };
+
+    // CHANGE SOLD + SAVE HISTORY
+    window.changeSold = async function(id) {
+      const x = prods.find(function(q) {
+        return String(q.id) === String(id);
+      });
+      if (!x) return;
+
+      const next = (Number(x.sold) || 0) + 1;
+
+      // ບັນທຶກປະຫວັດການຂາຍກ່ອນ
+      const h = await db.from("sales_history")
+        .insert({
+          product_name: x.name,
+          quantity: 1,
+          unit_price: Number(x.price) || 0
+        })
+        .select("id")
+        .single();
+
+      if (h.error) {
+        alert("ບັນທຶກປະຫວັດການຂາຍບໍ່ສຳເລັດ: " +
+          h.error.message);
+        return;
+      }
+
+      // ເພີ່ມຈຳນວນຂາຍແລ້ວ
+      const r = await db.from("products")
+        .update({ sold: next }).eq("id", id);
+
+      if (r.error) {
+        // ຖ້າອັບເດດບໍ່ສຳເລັດ ລຶບປະຫວັດທີ່ຫາກໍ່ເພີ່ມ
+        await db.from("sales_history")
+          .delete().eq("id", h.data.id);
+
+        alert("ອັບເດດຈຳນວນຂາຍບໍ່ສຳເລັດ: " +
+          r.error.message);
+        return;
+      }
+
+      await loadAll();
+    };
 
     function resetP() {
       $("pOld").value = "";
       editP = null;
-
       $("pFormTitle").textContent = "ເພີ່ມສິນຄ້າ";
 
       ["pName", "pDescr", "pImg"].forEach(function(i) {
@@ -430,13 +415,10 @@
       const x = prods.find(function(q) {
         return String(q.id) === String(id);
       });
-
       if (!x) return;
 
       editP = x.id;
-
       $("pFormTitle").textContent = "ແກ້ໄຂສິນຄ້າ";
-
       $("pCat").value = x.category_id;
       $("pName").value = x.name;
       $("pDescr").value = x.descr || "";
@@ -447,28 +429,22 @@
       $("pType").value = x.type || "id";
       $("pImg").value = x.img || "";
       $("pHidden").checked = !!x.hidden;
-
       window.scrollTo(0, 0);
     };
 
     window.delProd = async function(id) {
       if (!confirm("ລຶບສິນຄ້ານີ້?")) return;
 
-      const r = await db
-        .from("products")
-        .delete()
-        .eq("id", id);
+      const r = await db.from("products").delete().eq("id", id);
 
       if (r.error) {
         alert(r.error.message);
         return;
       }
-
       loadAll();
     };
 
     $("pSave").onclick = async function() {
-
       const row = {
         category_id: $("pCat").value,
         name: $("pName").value.trim(),
@@ -486,7 +462,6 @@
         alert("ສ້າງໝວດກ່ອນ");
         return;
       }
-
       if (!row.name) {
         alert("ໃສ່ຊື່ສິນຄ້າ");
         return;
@@ -505,15 +480,10 @@
       loadAll();
     };
 
-    // =========================
     // CHECK LOGIN SESSION
-    // =========================
-
     (async function() {
-
       if (!db) {
-        $("lmsg").textContent =
-          "ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ config.js";
+        $("lmsg").textContent = "ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ config.js";
         return;
       }
 
@@ -532,10 +502,7 @@
         resetP();
         show(false);
       }
-
     })();
-
   </script>
-
 </body>
 </html>
