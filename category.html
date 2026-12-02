@@ -67,8 +67,33 @@
     <div class="pay-box">
       <button class="pay-x" onclick="closePay()" aria-label="ປິດ">✕</button>
       <h4>ຊຳລະເງິນ</h4>
-      <div class="pay-name" id="payName"></div>
-      <div class="pay-total">ຍອດໂອນທັງໝົດ: <b id="payTotal"></b></div>
+      
+<div class="pay-name" id="payName"></div>
+
+<!-- ເລືອກຈຳນວນສິນຄ້າ -->
+<div class="stepper">
+  <button class="st-btn" id="stMinus" aria-label="ລົດ">
+    <svg viewBox="0 0 24 24">
+      <path d="M5 12h14"/>
+    </svg>
+  </button>
+
+  <div class="st-num" id="stNum" aria-live="polite">
+    <span>1</span>
+  </div>
+
+  <button class="st-btn plus" id="stPlus" aria-label="ເພີ່ມ">
+    <svg viewBox="0 0 24 24">
+      <path d="M5 12h14M12 5v14"/>
+    </svg>
+  </button>
+</div>
+
+<div class="pay-total">
+  ຍອດໂອນທັງໝົດ:
+  <b id="payTotal"></b>
+</div>
+
       <div class="pay-scan">ສະແກນເພື່ອໂອນ</div>
       <img class="pay-qr" id="payQR" alt="QR ຊຳລະເງິນ" />
       <button class="pay-done" onclick="paidDone()">ໂອນແລ້ວ -> ແຄັບສະລິບທັກແຊັດຮັບຂອງ</button>
@@ -81,7 +106,7 @@
   <script src="site.js"></script>
   <script>
     const $ = function (id) { return document.getElementById(id); };
-    let cur = null, catName = "", orderMsg = "";
+    let cur = null, catName = "", orderMsg = ""; let qty = 1;
 
     // ຮູບ QR ຮັບເງິນ (ວາງໄຟລ໌ໄວ້ໃນໂຟນເດີດຽວກັນ ຖ້າເປັນ .png ໃຫ້ປ່ຽນນາມສະກຸນ)
     const QR_IMG = "1795345334511.jpg";
@@ -89,14 +114,83 @@
     function closePay() { $("payModal").classList.remove("on"); }
 
     // ກົດ "ສັ່ງຊື້" -> ຂຶ້ນໜ້າຕ່າງ QR ທັນທີ
-    function openM(p) {
-      cur = p;
-      orderMsg = "ສະບາຍດີ ຢາກສັ່ງຊື້:\n• " + catName + " - " + p.name + "\n• ລາຄາ: " + fmt(p.price) + "\n• ໂອນເງິນແລ້ວ (ແນບສະລິບ)";
-      $("payName").textContent = p.name;
-      $("payTotal").textContent = fmt(p.price);
-      $("payQR").src = QR_IMG;
-      $("payModal").classList.add("on");
+    
+function maxQty() {
+  return Math.max(
+    1,
+    Math.min(Math.floor(Number(cur.stock) || 1), 99)
+  );
+}
+
+function renderQty(dir) {
+  const box = $("stNum");
+
+  Array.from(box.children).forEach(function (s) {
+    if (!dir) {
+      s.remove();
+      return;
     }
+
+    s.className = dir > 0 ? "out-up" : "out-down";
+
+    setTimeout(function () {
+      s.remove();
+    }, 300);
+  });
+
+  const n = document.createElement("span");
+  n.textContent = qty;
+
+  if (dir) {
+    n.className = dir > 0 ? "in-up" : "in-down";
+  }
+
+  box.appendChild(n);
+
+  const total = Number(cur.price) * qty;
+
+  $("payTotal").textContent = fmt(total);
+
+  $("stMinus").disabled = qty <= 1;
+  $("stPlus").disabled = qty >= maxQty();
+
+  orderMsg =
+    "ສະບາຍດີ ຢາກສັ່ງຊື້:\n" +
+    "• " + catName + " - " + cur.name +
+    "\n• ຈຳນວນ: " + qty +
+    "\n• ລາຄາ/ອັນ: " + fmt(cur.price) +
+    "\n• ລວມ: " + fmt(total) +
+    "\n• ໂອນເງິນແລ້ວ (ແນບສະລິບ)";
+}
+
+// ປຸ່ມລົດ
+$("stMinus").onclick = function () {
+  if (qty > 1) {
+    qty--;
+    renderQty(-1);
+  }
+};
+
+// ປຸ່ມເພີ່ມ
+$("stPlus").onclick = function () {
+  if (qty < maxQty()) {
+    qty++;
+    renderQty(1);
+  }
+};
+
+// ເປີດໜ້າຕ່າງ QR
+function openM(p) {
+  cur = p;
+  qty = 1;
+
+  $("payName").textContent = p.name;
+  $("payQR").src = QR_IMG;
+
+  renderQty(0);
+
+  $("payModal").classList.add("on");
+}
 
     // ກົດ "ໂອນແລ້ວ" -> ເປີດແຊັດ ໃຫ້ແຄັບສະລິບສົ່ງ
     function paidDone() {
