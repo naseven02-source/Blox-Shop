@@ -5,114 +5,577 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>ຫຼັງບ້ານ - Blox Shop</title>
+  <meta name="theme-color" content="#0b0b0f">
+  <title>Admin - Blox Shop</title>
   <link rel="stylesheet" href="style.css">
-</head>
-<body>
 
-  <div class="top">
-    <div class="brand">ຫຼັງບ້ານ <b>ADMIN</b></div>
-    <a class="back" href="#" id="logout" style="display:none">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b0b0f;
+      color: #f5f5f5;
+      font-family: sans-serif;
+    }
+
+    .admin-top {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 5%;
+      background: rgba(13,13,18,.96);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .admin-brand {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: .3px;
+    }
+
+    .admin-brand span {
+      color: #f04452;
+    }
+
+    .admin-top small {
+      display: block;
+      margin-top: 3px;
+      color: #888;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .admin-logout {
+      display: none;
+      padding: 9px 13px;
+      border: 1px solid rgba(255,90,90,.35);
+      border-radius: 9px;
+      background: rgba(229,57,69,.1);
+      color: #ff7777;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .admin-wrap {
+      width: min(100% - 28px, 1050px);
+      margin: 25px auto 50px;
+    }
+
+    .admin-title {
+      margin: 0 0 5px;
+      font-size: 23px;
+      font-weight: 900;
+    }
+
+    .admin-subtitle {
+      margin: 0 0 22px;
+      color: #888;
+      font-size: 13px;
+    }
+
+    .admin-panel {
+      padding: 20px;
+      margin-bottom: 18px;
+      border: 1px solid #292930;
+      border-radius: 16px;
+      background: #15151c;
+    }
+
+    .admin-panel h3,
+    .admin-panel h4 {
+      margin: 0 0 17px;
+      font-size: 17px;
+    }
+
+    .admin-panel h4 {
+      color: #fff;
+    }
+
+    .admin-login {
+      width: min(100%, 420px);
+      margin: 65px auto;
+      padding: 26px;
+      border: 1px solid #30252a;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #1b1519, #131319);
+      box-shadow: 0 15px 45px rgba(0,0,0,.3);
+    }
+
+    .login-icon {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 18px;
+      border-radius: 15px;
+      background: rgba(229,57,69,.15);
+      color: #ff606b;
+      font-size: 25px;
+    }
+
+    .admin-login h2 {
+      margin: 0 0 7px;
+      font-size: 22px;
+    }
+
+    .admin-login p {
+      margin: 0 0 22px;
+      color: #888;
+      font-size: 12px;
+    }
+
+    .admin-label {
+      display: block;
+      margin: 14px 0 7px;
+      color: #c8c8ce;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .admin-wrap input:not([type="checkbox"]),
+    .admin-wrap textarea,
+    .admin-wrap select {
+      width: 100%;
+      min-width: 0;
+      padding: 12px 13px;
+      border: 1px solid #34343d;
+      border-radius: 10px;
+      outline: none;
+      background: #0f0f15;
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .admin-wrap input:focus,
+    .admin-wrap textarea:focus,
+    .admin-wrap select:focus {
+      border-color: #e64a55;
+      box-shadow: 0 0 0 3px rgba(230,74,85,.1);
+    }
+
+    .admin-wrap textarea {
+      resize: vertical;
+    }
+
+    .admin-wrap input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #e53945;
+      vertical-align: middle;
+    }
+
+    .admin-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      min-height: 39px;
+      padding: 9px 15px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: #e53945;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .18s;
+    }
+
+    .admin-btn:hover {
+      background: #fa4b57;
+      transform: translateY(-1px);
+    }
+
+    .admin-btn.secondary {
+      border-color: #383841;
+      background: #27272f;
+      color: #ddd;
+    }
+
+    .admin-btn.secondary:hover {
+      background: #35353e;
+    }
+
+    .admin-btn.danger {
+      border-color: #633038;
+      background: #321a20;
+      color: #ff858b;
+    }
+
+    .admin-btn.danger:hover {
+      background: #4b2028;
+    }
+
+    .admin-btn.full {
+      width: 100%;
+      margin-top: 18px;
+      min-height: 45px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 9px;
+      padding: 6px;
+      margin-bottom: 18px;
+      border: 1px solid #292930;
+      border-radius: 12px;
+      background: #14141a;
+    }
+
+    .admin-tabs button {
+      flex: 1;
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #999;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-tabs button.active {
+      background: #e53945;
+      color: #fff;
+    }
+
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .admin-field {
+      min-width: 0;
+    }
+
+    .admin-field.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .admin-form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .admin-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+      color: #ccc;
+      font-size: 12px;
+    }
+
+    .admin-list-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 25px 0 12px;
+    }
+
+    .admin-list-title h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .admin-list-title span {
+      color: #888;
+      font-size: 11px;
+    }
+
+    #pList,
+    #cList {
+      display: grid;
+      gap: 11px;
+    }
+
+    .admin-item {
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid #2d2d35;
+      border-radius: 13px;
+      background: #15151c;
+    }
+
+    .admin-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .admin-item-name {
+      min-width: 0;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-item-info {
+      margin-top: 7px;
+      color: #999;
+      font-size: 11px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .admin-tag {
+      display: inline-block;
+      padding: 4px 7px;
+      margin-left: 5px;
+      border-radius: 5px;
+      background: rgba(229,57,69,.15);
+      color: #ff777e;
+      font-size: 10px;
+      vertical-align: middle;
+    }
+
+    .admin-msg {
+      margin-top: 12px;
+      color: #ff777e;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .admin-empty {
+      padding: 25px;
+      border: 1px dashed #393941;
+      border-radius: 12px;
+      color: #888;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .admin-section {
+      display: none;
+    }
+
+    .admin-section.active {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .admin-wrap {
+        width: min(100% - 20px, 1050px);
+        margin-top: 18px;
+      }
+
+      .admin-panel {
+        padding: 15px;
+      }
+
+      .admin-login {
+        margin: 45px auto;
+        padding: 21px;
+      }
+
+      .admin-form-grid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .admin-field.full-width {
+        grid-column: auto;
+      }
+
+      .admin-form-actions .admin-btn {
+        flex: 1;
+      }
+
+      .admin-item-actions .admin-btn {
+        flex: 1;
+      }
+
+      .admin-top {
+        padding: 12px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="admin-top">
+    <div class="admin-brand">
+      BLOX <span>SHOP</span>
+      <small>ADMIN CONTROL PANEL</small>
+    </div>
+
+    <a class="admin-logout" href="#" id="logout">
       ອອກຈາກລະບົບ
     </a>
-  </div>
+  </header>
 
-  <div class="wrap">
-    <div class="cat" id="loginBox">
-      <h4 style="margin-top:0">ເຂົ້າສູ່ລະບົບ</h4>
-      <label>ອີເມວ</label>
-      <input id="em" type="email">
-      <label>ລະຫັດຜ່ານ</label>
-      <input id="pw" type="password">
-      <button class="btn" id="loginBtn">ເຂົ້າສູ່ລະບົບ</button>
-      <div class="msg" id="lmsg"></div>
-    </div>
+  <main class="admin-wrap">
 
-    <div id="app" style="display:none">
-      <div class="row" style="margin-bottom:12px">
-        <button class="btn sm" id="tabP">ສິນຄ້າ</button>
-        <button class="btn sm ghost" id="tabC">ໝວດ</button>
+    <!-- LOGIN -->
+    <section class="admin-login" id="loginBox">
+      <div class="login-icon">⌑</div>
+      <h2>ຍິນດີຕ້ອນຮັບ</h2>
+      <p>ເຂົ້າສູ່ລະບົບຈັດການ Blox Shop</p>
+
+      <label class="admin-label">ອີເມວ</label>
+      <input id="em" type="email" placeholder="Email" autocomplete="username">
+
+      <label class="admin-label">ລະຫັດຜ່ານ</label>
+      <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+
+      <button class="admin-btn full" id="loginBtn">
+        ເຂົ້າສູ່ລະບົບ
+      </button>
+
+      <div class="admin-msg" id="lmsg"></div>
+    </section>
+
+    <!-- ADMIN APP -->
+    <section id="app" style="display:none">
+
+      <h1 class="admin-title">ຈັດການຮ້ານຄ້າ</h1>
+      <p class="admin-subtitle">ຈັດການສິນຄ້າ, ໝວດ ແລະ Stock ຂອງຮ້ານ</p>
+
+      <div class="admin-tabs">
+        <button class="active" id="tabP">ສິນຄ້າ</button>
+        <button id="tabC">ໝວດສິນຄ້າ</button>
       </div>
 
-      <div id="pSec">
-        <div class="cat">
-          <h4 id="pFormTitle" style="margin-top:0">ເພີ່ມສິນຄ້າ</h4>
+      <!-- PRODUCTS -->
+      <section id="pSec" class="admin-section active">
+        <div class="admin-panel">
+          <h3 id="pFormTitle">＋ ເພີ່ມສິນຄ້າ</h3>
 
-          <label>ໝວດ</label>
-          <select id="pCat"></select>
+          <div class="admin-form-grid">
 
-          <label>ຊື່ສິນຄ້າ</label>
-          <input id="pName">
-
-          <label>ລາຍລະອຽດ</label>
-          <textarea id="pDescr" rows="2"></textarea>
-
-          <div class="row">
-            <div>
-              <label>ລາຄາຂາຍ (₭)</label>
-              <input id="pPrice" type="number" min="0">
+            <div class="admin-field full-width">
+              <label class="admin-label">ໝວດສິນຄ້າ</label>
+              <select id="pCat"></select>
             </div>
-            <div>
-              <label>ລາຄາເກົ່າ (₭)</label>
+
+            <div class="admin-field full-width">
+              <label class="admin-label">ຊື່ສິນຄ້າ</label>
+              <input id="pName" placeholder="ຊື່ສິນຄ້າ">
+            </div>
+
+            <div class="admin-field full-width">
+              <label class="admin-label">ລາຍລະອຽດ</label>
+              <textarea id="pDescr" rows="3" placeholder="ລາຍລະອຽດສິນຄ້າ"></textarea>
+            </div>
+
+            <div class="admin-field">
+              <label class="admin-label">ລາຄາຂາຍ (₭)</label>
+              <input id="pPrice" type="number" min="0" placeholder="0">
+            </div>
+
+            <div class="admin-field">
+              <label class="admin-label">ລາຄາເກົ່າ (₭)</label>
               <input id="pOld" type="number" min="0" placeholder="ຫວ່າງ = ບໍ່ລົດ">
             </div>
-            <div>
-              <label>ສະຕັອກ</label>
-              <input id="pStock" type="number" min="0">
+
+            <div class="admin-field">
+              <label class="admin-label">ສະຕັອກ</label>
+              <input id="pStock" type="number" min="0" value="1">
             </div>
-            <div>
-              <label>ຂາຍແລ້ວ</label>
-              <input id="pSold" type="number" min="0">
+
+            <div class="admin-field">
+              <label class="admin-label">ຂາຍແລ້ວ</label>
+              <input id="pSold" type="number" min="0" value="0">
+            </div>
+
+            <div class="admin-field full-width">
+              <label class="admin-label">ປະເພດສິນຄ້າ</label>
+              <select id="pType">
+                <option value="id">ໄອດີ (ຂາຍບັນຊີ)</option>
+                <option value="topup">ເຕີມເກມ</option>
+              </select>
+            </div>
+
+            <div class="admin-field full-width">
+              <label class="admin-label">ລິ້ງຮູບສິນຄ້າ</label>
+              <input id="pImg" placeholder="https://...">
             </div>
           </div>
 
-          <label>ປະເພດ</label>
-          <select id="pType">
-            <option value="id">ໄອດີ (ຂາຍບັນຊີ)</option>
-            <option value="topup">ເຕີມເກມ</option>
-          </select>
-
-          <label>ລິ້ງຮູບ</label>
-          <input id="pImg" placeholder="https://...">
-
-          <label>
-            <input id="pHidden" type="checkbox" style="width:auto;margin-right:6px">
-            ເຊື່ອງສິນຄ້ານີ້
+          <label class="admin-check">
+            <input id="pHidden" type="checkbox">
+            ເຊື່ອງສິນຄ້ານີ້ຈາກໜ້າຮ້ານ
           </label>
 
-          <div class="row" style="margin-top:10px">
-            <button class="btn ghost" id="pReset">ລ້າງຟອມ</button>
-            <button class="btn" id="pSave">ບັນທຶກ</button>
+          <div class="admin-form-actions">
+            <button class="admin-btn secondary" id="pReset">ລ້າງຟອມ</button>
+            <button class="admin-btn" id="pSave">ບັນທຶກສິນຄ້າ</button>
           </div>
         </div>
+
+        <div class="admin-list-title">
+          <h3>ລາຍການສິນຄ້າ</h3>
+          <span>PRODUCTS</span>
+        </div>
+
         <div id="pList"></div>
-      </div>
+      </section>
 
-      <div id="cSec" style="display:none">
-        <div class="cat">
-          <h4 id="cFormTitle" style="margin-top:0">ເພີ່ມໝວດ</h4>
+      <!-- CATEGORIES -->
+      <section id="cSec" class="admin-section">
+        <div class="admin-panel">
+          <h3 id="cFormTitle">＋ ເພີ່ມໝວດສິນຄ້າ</h3>
 
-          <label>ຊື່ໝວດ</label>
-          <input id="cName">
+          <div class="admin-form-grid">
+            <div class="admin-field full-width">
+              <label class="admin-label">ຊື່ໝວດ</label>
+              <input id="cName" placeholder="ຊື່ໝວດສິນຄ້າ">
+            </div>
 
-          <label>ລາຍລະອຽດ</label>
-          <input id="cDescr">
+            <div class="admin-field full-width">
+              <label class="admin-label">ລາຍລະອຽດ</label>
+              <input id="cDescr" placeholder="ລາຍລະອຽດໝວດ">
+            </div>
 
-          <label>ລິ້ງຮູບແບນເນີ</label>
-          <input id="cImg" placeholder="https://...">
+            <div class="admin-field full-width">
+              <label class="admin-label">ລິ້ງຮູບແບນເນີ</label>
+              <input id="cImg" placeholder="https://...">
+            </div>
 
-          <label>ລຳດັບ (ເລກນ້ອຍຂຶ້ນກ່ອນ)</label>
-          <input id="cSort" type="number" value="0">
+            <div class="admin-field">
+              <label class="admin-label">ລຳດັບການສະແດງ</label>
+              <input id="cSort" type="number" value="0">
+            </div>
+          </div>
 
-          <div class="row">
-            <button class="btn ghost" id="cReset">ລ້າງຟອມ</button>
-            <button class="btn" id="cSave">ບັນທຶກ</button>
+          <div class="admin-form-actions">
+            <button class="admin-btn secondary" id="cReset">ລ້າງຟອມ</button>
+            <button class="admin-btn" id="cSave">ບັນທຶກໝວດ</button>
           </div>
         </div>
+
+        <div class="admin-list-title">
+          <h3>ລາຍການໝວດ</h3>
+          <span>CATEGORIES</span>
+        </div>
+
         <div id="cList"></div>
-      </div>
-    </div>
-  </div>
+      </section>
+
+    </section>
+  </main>
 
   <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
@@ -131,7 +594,7 @@
     function show(on) {
       $("loginBox").style.display = on ? "none" : "block";
       $("app").style.display = on ? "block" : "none";
-      $("logout").style.display = on ? "inline" : "none";
+      $("logout").style.display = on ? "inline-flex" : "none";
     }
 
     // LOGIN
@@ -157,6 +620,10 @@
       loadAll();
     };
 
+    $("pw").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") $("loginBtn").click();
+    });
+
     // LOGOUT
     $("logout").onclick = async function(e) {
       e.preventDefault();
@@ -166,17 +633,17 @@
 
     // TABS
     $("tabP").onclick = function() {
-      $("pSec").style.display = "block";
-      $("cSec").style.display = "none";
-      $("tabP").classList.remove("ghost");
-      $("tabC").classList.add("ghost");
+      $("pSec").classList.add("active");
+      $("cSec").classList.remove("active");
+      $("tabP").classList.add("active");
+      $("tabC").classList.remove("active");
     };
 
     $("tabC").onclick = function() {
-      $("pSec").style.display = "none";
-      $("cSec").style.display = "block";
-      $("tabC").classList.remove("ghost");
-      $("tabP").classList.add("ghost");
+      $("pSec").classList.remove("active");
+      $("cSec").classList.add("active");
+      $("tabC").classList.add("active");
+      $("tabP").classList.remove("active");
     };
 
     // LOAD DATA
@@ -196,10 +663,14 @@
       cats = c.data || [];
       prods = p.data || [];
 
-      $("pCat").innerHTML = cats.map(function(x) {
-        return '<option value="' + esc(x.id) + '">' +
-          esc(x.name) + '</option>';
-      }).join("");
+      $("pCat").replaceChildren();
+
+      cats.forEach(function(x) {
+        const option = document.createElement("option");
+        option.value = x.id;
+        option.textContent = x.name;
+        $("pCat").appendChild(option);
+      });
 
       drawCats();
       drawProds();
@@ -207,26 +678,55 @@
 
     // CATEGORIES
     function drawCats() {
-      $("cList").innerHTML = cats.map(function(x) {
-        return '<div class="cat">' +
-          '<div class="ctitle">' + esc(x.name) + '</div>' +
-          '<div class="ccount">' + esc(x.descr) +
-          " · ລຳດັບ " + x.sort + '</div>' +
-          '<div class="row">' +
-          '<button class="btn sm" onclick="editCat(\'' +
-          x.id + '\')">ແກ້ໄຂ</button>' +
-          '<button class="btn sm ghost" onclick="delCat(\'' +
-          x.id + '\')">ລຶບ</button>' +
-          '</div></div>';
-      }).join("");
+      const container = $("cList");
+      container.replaceChildren();
+
+      if (!cats.length) {
+        container.innerHTML = '<div class="admin-empty">ຍັງບໍ່ມີໝວດສິນຄ້າ</div>';
+        return;
+      }
+
+      cats.forEach(function(x) {
+        const item = document.createElement("div");
+        item.className = "admin-item";
+
+        const name = document.createElement("div");
+        name.className = "admin-item-name";
+        name.textContent = x.name || "";
+
+        const info = document.createElement("div");
+        info.className = "admin-item-info";
+        info.textContent =
+          (x.descr || "ບໍ່ມີລາຍລະອຽດ") +
+          " · ລຳດັບ " + (x.sort || 0);
+
+        const actions = document.createElement("div");
+        actions.className = "admin-item-actions";
+
+        const edit = document.createElement("button");
+        edit.className = "admin-btn secondary";
+        edit.textContent = "ແກ້ໄຂ";
+        edit.onclick = function() { editCat(x.id); };
+
+        const del = document.createElement("button");
+        del.className = "admin-btn danger";
+        del.textContent = "ລຶບ";
+        del.onclick = function() { delCat(x.id); };
+
+        actions.append(edit, del);
+        item.append(name, info, actions);
+        container.appendChild(item);
+      });
     }
 
     function resetC() {
       editC = null;
-      $("cFormTitle").textContent = "ເພີ່ມໝວດ";
+      $("cFormTitle").textContent = "＋ ເພີ່ມໝວດສິນຄ້າ";
+
       ["cName", "cDescr", "cImg"].forEach(function(i) {
         $(i).value = "";
       });
+
       $("cSort").value = 0;
     }
 
@@ -236,19 +736,21 @@
       const x = cats.find(function(q) {
         return String(q.id) === String(id);
       });
+
       if (!x) return;
 
       editC = x.id;
-      $("cFormTitle").textContent = "ແກ້ໄຂໝວດ";
+      $("cFormTitle").textContent = "ແກ້ໄຂໝວດສິນຄ້າ";
       $("cName").value = x.name;
       $("cDescr").value = x.descr || "";
       $("cImg").value = x.img || "";
       $("cSort").value = x.sort || 0;
+
       window.scrollTo(0, 0);
     };
 
     window.delCat = async function(id) {
-      if (!confirm("ລຶບໝວດນີ້? ສິນຄ້າໃນໝວດຈະຖືກລຶບນຳ")) return;
+      if (!confirm("ລຶບໝວດນີ້? ສິນຄ້າໃນໝວດອາດຖືກລຶບນຳ")) return;
 
       const r = await db.from("categories").delete().eq("id", id);
 
@@ -256,6 +758,7 @@
         alert(r.error.message);
         return;
       }
+
       loadAll();
     };
 
@@ -287,43 +790,83 @@
 
     // PRODUCTS
     function drawProds() {
-      $("pList").innerHTML = prods.map(function(x) {
+      const container = $("pList");
+      container.replaceChildren();
+
+      if (!prods.length) {
+        container.innerHTML = '<div class="admin-empty">ຍັງບໍ່ມີສິນຄ້າ</div>';
+        return;
+      }
+
+      prods.forEach(function(x) {
         const c = cats.find(function(q) {
           return String(q.id) === String(x.category_id);
         });
 
-        return '<div class="cat">' +
-          '<div class="ctitle">' +
-          esc(x.name) +
-          (x.hidden ? '<span class="tag">ເຊື່ອງ</span>' : '') +
-          '</div>' +
+        const item = document.createElement("div");
+        item.className = "admin-item";
 
-          '<div class="ccount">' +
-          esc(c ? c.name : "-") +
+        const top = document.createElement("div");
+        top.className = "admin-item-top";
+
+        const name = document.createElement("div");
+        name.className = "admin-item-name";
+        name.textContent = x.name || "";
+
+        if (x.hidden) {
+          const tag = document.createElement("span");
+          tag.className = "admin-tag";
+          tag.textContent = "ເຊື່ອງ";
+          name.appendChild(tag);
+        }
+
+        top.appendChild(name);
+
+        const info = document.createElement("div");
+        info.className = "admin-item-info";
+        info.textContent =
+          (c ? c.name : "-") +
           " · " + fmt(x.price) +
-          " · ເຫຼືອ " + x.stock +
-          " · ຂາຍ " + x.sold +
-          '</div>' +
+          " · ເຫຼືອ " + (Number(x.stock) || 0) +
+          " · ຂາຍ " + (Number(x.sold) || 0);
 
-          '<div class="row" style="margin-top:8px">' +
-          '<button class="btn sm ghost" onclick="changeStock(\'' +
-          x.id + '\',-1)">-1 Stock</button>' +
+        const stockActions = document.createElement("div");
+        stockActions.className = "admin-item-actions";
 
-          '<button class="btn sm" onclick="changeStock(\'' +
-          x.id + '\',1)">+1 Stock</button>' +
+        const minus = document.createElement("button");
+        minus.className = "admin-btn secondary";
+        minus.textContent = "-1 Stock";
+        minus.onclick = function() { changeStock(x.id, -1); };
 
-          '<button class="btn sm" onclick="changeSold(\'' +
-          x.id + '\')">+1 Sold</button>' +
-          '</div>' +
+        const plus = document.createElement("button");
+        plus.className = "admin-btn secondary";
+        plus.textContent = "+1 Stock";
+        plus.onclick = function() { changeStock(x.id, 1); };
 
-          '<div class="row" style="margin-top:8px">' +
-          '<button class="btn sm" onclick="editProd(\'' +
-          x.id + '\')">ແກ້ໄຂ</button>' +
+        const sold = document.createElement("button");
+        sold.className = "admin-btn";
+        sold.textContent = "+1 Sold";
+        sold.onclick = function() { changeSold(x.id); };
 
-          '<button class="btn sm ghost" onclick="delProd(\'' +
-          x.id + '\')">ລຶບ</button>' +
-          '</div></div>';
-      }).join("");
+        stockActions.append(minus, plus, sold);
+
+        const editActions = document.createElement("div");
+        editActions.className = "admin-item-actions";
+
+        const edit = document.createElement("button");
+        edit.className = "admin-btn secondary";
+        edit.textContent = "ແກ້ໄຂ";
+        edit.onclick = function() { editProd(x.id); };
+
+        const del = document.createElement("button");
+        del.className = "admin-btn danger";
+        del.textContent = "ລຶບ";
+        del.onclick = function() { delProd(x.id); };
+
+        editActions.append(edit, del);
+        item.append(top, info, stockActions, editActions);
+        container.appendChild(item);
+      });
     }
 
     // CHANGE STOCK
@@ -331,6 +874,7 @@
       const x = prods.find(function(q) {
         return String(q.id) === String(id);
       });
+
       if (!x) return;
 
       const current = Number(x.stock) || 0;
@@ -348,6 +892,7 @@
         alert(r.error.message);
         return;
       }
+
       await loadAll();
     };
 
@@ -356,11 +901,11 @@
       const x = prods.find(function(q) {
         return String(q.id) === String(id);
       });
+
       if (!x) return;
 
       const next = (Number(x.sold) || 0) + 1;
 
-      // ບັນທຶກປະຫວັດການຂາຍກ່ອນ
       const h = await db.from("sales_history")
         .insert({
           product_name: x.name,
@@ -376,12 +921,10 @@
         return;
       }
 
-      // ເພີ່ມຈຳນວນຂາຍແລ້ວ
       const r = await db.from("products")
         .update({ sold: next }).eq("id", id);
 
       if (r.error) {
-        // ຖ້າອັບເດດບໍ່ສຳເລັດ ລຶບປະຫວັດທີ່ຫາກໍ່ເພີ່ມ
         await db.from("sales_history")
           .delete().eq("id", h.data.id);
 
@@ -393,10 +936,11 @@
       await loadAll();
     };
 
+    // RESET PRODUCT FORM
     function resetP() {
       $("pOld").value = "";
       editP = null;
-      $("pFormTitle").textContent = "ເພີ່ມສິນຄ້າ";
+      $("pFormTitle").textContent = "＋ ເພີ່ມສິນຄ້າ";
 
       ["pName", "pDescr", "pImg"].forEach(function(i) {
         $(i).value = "";
@@ -415,6 +959,7 @@
       const x = prods.find(function(q) {
         return String(q.id) === String(id);
       });
+
       if (!x) return;
 
       editP = x.id;
@@ -429,6 +974,7 @@
       $("pType").value = x.type || "id";
       $("pImg").value = x.img || "";
       $("pHidden").checked = !!x.hidden;
+
       window.scrollTo(0, 0);
     };
 
@@ -441,6 +987,7 @@
         alert(r.error.message);
         return;
       }
+
       loadAll();
     };
 
@@ -462,6 +1009,7 @@
         alert("ສ້າງໝວດກ່ອນ");
         return;
       }
+
       if (!row.name) {
         alert("ໃສ່ຊື່ສິນຄ້າ");
         return;
