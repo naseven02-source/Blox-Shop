@@ -5,93 +5,325 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Blox Shop ຮ້ານຈຳໜ່າຍສິນຄ້າເກມ ແລະບໍລິການເຕີມເກມ">
   <title>Blox Shop</title>
+
   <link rel="stylesheet" href="style.css">
+
   <style>
+    /* ===== HOME PAGE LAYOUT ===== */
+
     .shop-banner {
       position: relative;
       overflow: hidden;
-      margin-top: 16px;
-      padding: 23px 20px;
+      margin-top: 17px;
+      padding: 25px 21px;
+      min-height: 165px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       border-radius: 20px;
       background:
         radial-gradient(circle at 90% 20%,rgba(239,68,68,.3),transparent 38%),
         linear-gradient(130deg,#29151d,#111522);
       border: 1px solid rgba(239,68,68,.3);
+      box-shadow: 0 12px 30px rgba(0,0,0,.2);
     }
+
+    .shop-banner::after {
+      content: "BLOX";
+      position: absolute;
+      right: -8px;
+      bottom: -32px;
+      font-size: clamp(75px,18vw,130px);
+      font-weight: 1000;
+      line-height: 1;
+      color: rgba(255,255,255,.035);
+      pointer-events: none;
+    }
+
     .banner-label {
+      position: relative;
+      z-index: 1;
       display: inline-block;
+      width: fit-content;
       padding: 5px 10px;
       border-radius: 7px;
       color: #fecaca;
       background: rgba(239,68,68,.15);
+      border: 1px solid rgba(239,68,68,.2);
       font-size: 11px;
       font-weight: bold;
       margin-bottom: 10px;
     }
+
     .shop-banner h1 {
-      font-size: clamp(24px,5vw,34px);
+      position: relative;
+      z-index: 1;
+      font-size: clamp(24px,5vw,35px);
       margin: 0 0 8px;
       line-height: 1.35;
       font-weight: 900;
+      overflow-wrap: anywhere;
     }
+
     .shop-banner p {
+      position: relative;
+      z-index: 1;
       white-space: pre-line;
       color: #cbd5e1;
       font-size: 13px;
       margin: 0;
+      max-width: 520px;
     }
+
+    /* ===== SECTION HEADING ===== */
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .section-heading .quick-title {
+      margin: 0;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
     .quick-title {
       font-size: 17px;
       font-weight: 800;
-      margin: 25px 0 10px;
+      margin: 25px 0 11px;
     }
+
+    /* ===== QUICK LINKS ===== */
+
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(2,minmax(0,1fr));
       gap: 11px;
+      margin-top: 12px;
     }
+
     .quick-card {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
-      padding: 11px;
-      background: rgba(20,23,35,.95);
+      padding: 12px;
+      background: rgba(20,23,35,.96);
       border: 1px solid rgba(255,255,255,.09);
-      border-radius: 14px;
+      border-radius: 15px;
       transition: .2s;
     }
-    .quick-card:active { transform: scale(.97); }
+
+    .quick-card:active {
+      transform: scale(.97);
+    }
+
+    @media (hover:hover) {
+      .quick-card:hover {
+        border-color: rgba(239,68,68,.45);
+        transform: translateY(-2px);
+      }
+    }
+
     .quick-card img {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
+      flex-shrink: 0;
+      width: 47px;
+      height: 47px;
+      border-radius: 11px;
       object-fit: cover;
       background: #252938;
     }
+
+    .quick-info {
+      min-width: 0;
+    }
+
     .quick-card b {
       display: block;
       font-size: 13px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
     }
+
     .quick-card small {
       display: block;
       color: #9ca3af;
       font-size: 10px;
-      margin-top: 3px;
+      margin-top: 4px;
+      line-height: 1.4;
     }
+
     .quick-arrow {
+      flex-shrink: 0;
       margin-left: auto;
       color: #f87171;
-      font-size: 20px;
+      font-size: 22px;
     }
-    .sales-dashboard { grid-template-columns: 1fr; }
-    .sales-card { min-height: 125px; }
-    #games:empty { display: none; }
-    #cats:empty { display: none; }
+
+    /* ===== STATISTICS ===== */
+
+    .stats {
+      gap: 10px;
+    }
+
+    .stat {
+      transition: border-color .2s;
+    }
+
+    .stat b {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ===== SALES ===== */
+
+    .sales-dashboard {
+      grid-template-columns: 1fr;
+      margin-top: 16px;
+    }
+
+    .sales-card {
+      min-height: 125px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sales-card::after {
+      content: "↗";
+      position: absolute;
+      right: 15px;
+      bottom: -24px;
+      font-size: 105px;
+      font-weight: 900;
+      color: rgba(239,68,68,.07);
+      pointer-events: none;
+    }
+
+    .sales-total {
+      position: relative;
+      z-index: 1;
+    }
+
+    .sales-ticker {
+      margin-top: 12px;
+    }
+
+    .ticker-window:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    /* ===== CATEGORY ===== */
+
+    #cats:empty,
+    #games:empty {
+      display: none;
+    }
+
+    #cats {
+      margin-top: 14px;
+    }
+
+    .cat {
+      min-height: 100%;
+    }
+
+    .cat a {
+      margin-top: auto;
+    }
+
+    .cat .ban {
+      position: relative;
+    }
+
+    .cat .ban img {
+      transition: transform .35s;
+    }
+
+    @media (hover:hover) {
+      .cat:hover .ban img {
+        transform: scale(1.04);
+      }
+    }
+
+    /* ===== LOADING MESSAGE ===== */
+
+    .msg {
+      line-height: 1.6;
+    }
+
+    /* ===== FOOTER ===== */
+
+    .foot {
+      margin-top: 32px;
+    }
+
+    /* ===== DESKTOP ===== */
+
     @media(min-width:700px) {
-      .shop-banner { padding: 35px; }
-      .quick-grid { grid-template-columns: repeat(2,minmax(0,220px)); }
+      .shop-banner {
+        padding: 35px;
+        min-height: 190px;
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2,minmax(0,220px));
+      }
+
+      .sales-card {
+        padding: 22px;
+      }
+
+      .sales-total {
+        font-size: 40px;
+      }
+    }
+
+    /* ===== SMALL MOBILE ===== */
+
+    @media(max-width:380px) {
+      .shop-banner {
+        padding: 20px 15px;
+      }
+
+      .quick-grid {
+        gap: 8px;
+      }
+
+      .quick-card {
+        gap: 7px;
+        padding: 9px;
+      }
+
+      .quick-card img {
+        width: 39px;
+        height: 39px;
+      }
+
+      .quick-card b {
+        font-size: 12px;
+      }
+
+      .quick-card small {
+        font-size: 9px;
+      }
+
+      .quick-arrow {
+        font-size: 18px;
+      }
+
+      .section-note {
+        font-size: 10px;
+      }
     }
   </style>
 </head>
@@ -99,83 +331,155 @@
 <body>
   <div id="snow"></div>
 
+  <!-- HEADER -->
   <header class="top">
     <div class="brand">
       <span id="bMain">BLOX</span>
       <b id="bAcc">SHOP</b>
     </div>
-    <a class="back" href="#cats">ເລືອກສິນຄ້າ ↓</a>
+
+    <a class="back" href="#cats">
+      ເລືອກສິນຄ້າ ↓
+    </a>
   </header>
 
-  <a class="fab" id="fab" href="#" target="_blank" aria-label="ແຊັດກັບຮ້ານ">
-    <svg viewBox="0 0 24 24">
+  <!-- FLOATING CHAT -->
+  <a class="fab"
+     id="fab"
+     href="#"
+     target="_blank"
+     rel="noopener"
+     aria-label="ແຊັດກັບຮ້ານ">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.6 6.7V22l3.3-1.8c.9.2 1.9.4 3.1.4 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/>
     </svg>
   </a>
 
   <main class="wrap">
 
-    <!-- BANNER -->
+    <!-- HERO BANNER -->
     <section class="shop-banner">
-      <span class="banner-label">WELCOME TO BLOX SHOP</span>
+      <span class="banner-label">
+        WELCOME TO BLOX SHOP
+      </span>
+
       <h1 id="typer"></h1>
+
       <p id="heroSub"></p>
     </section>
 
     <!-- STATISTICS -->
     <section class="stats">
+
       <div class="stat">
         <b id="sCat">-</b>
         <span>ໝວດສິນຄ້າ</span>
       </div>
+
       <div class="stat">
         <b id="sProd">-</b>
         <span>ສິນຄ້າພ້ອມຂາຍ</span>
       </div>
+
       <div class="stat">
         <b id="sSold">-</b>
         <span>ຂາຍແລ້ວ</span>
       </div>
+
     </section>
 
     <!-- QUICK LINKS -->
-    <div class="quick-title">ບໍລິການເຕີມເກມ</div>
+    <div class="section-heading">
+      <div class="quick-title">
+        ບໍລິການເຕີມເກມ
+      </div>
+
+      <span class="section-note">
+        GAME SERVICES
+      </span>
+    </div>
+
     <section class="quick-grid" id="games"></section>
 
-    <!-- SALES -->
+    <!-- SALES DASHBOARD -->
     <section class="sales-dashboard">
+
       <div class="sales-card">
+
         <div class="sales-head">
+
           <div>
-            <div class="sales-title">ຍອດຂາຍທັງໝົດ</div>
-            <div class="sales-sub">ຈຳນວນສິນຄ້າທີ່ຂາຍໄດ້</div>
+            <div class="sales-title">
+              ຍອດຂາຍທັງໝົດ
+            </div>
+
+            <div class="sales-sub">
+              ຈຳນວນສິນຄ້າທີ່ຂາຍໄດ້
+            </div>
           </div>
-          <span class="sales-live">● LIVE</span>
+
+          <span class="sales-live">
+            ● LIVE
+          </span>
+
         </div>
-        <div class="sales-total" id="salesCounter">0</div>
-        <div class="sales-caption">ລາຍການທີ່ຂາຍແລ້ວ</div>
+
+        <div class="sales-total" id="salesCounter">
+          0
+        </div>
+
+        <div class="sales-caption">
+          ລາຍການທີ່ຂາຍແລ້ວ
+        </div>
+
       </div>
+
     </section>
 
+    <!-- SALES HISTORY -->
     <section class="sales-ticker">
-      <div class="ticker-label">● ປະຫວັດການຂາຍລ່າສຸດ</div>
+
+      <div class="ticker-label">
+        ● ປະຫວັດການຂາຍລ່າສຸດ
+      </div>
+
       <div class="ticker-window">
+
         <div class="ticker-track" id="tickerTrack">
-          <div class="ticker-item">ກຳລັງໂຫຼດ...</div>
+          <div class="ticker-item">
+            ກຳລັງໂຫຼດ...
+          </div>
         </div>
+
       </div>
     </section>
 
     <!-- CATEGORIES -->
-    <h3 class="sec" id="secTitle"></h3>
+    <div class="section-heading">
+
+      <h3 class="sec" id="secTitle"></h3>
+
+      <span class="section-note">
+        OUR PRODUCTS
+      </span>
+
+    </div>
+
     <p class="sec-sub" id="secSub"></p>
 
-    <div class="msg" id="catMsg">ກຳລັງໂຫຼດ...</div>
+    <div class="msg" id="catMsg">
+      ກຳລັງໂຫຼດ...
+    </div>
+
     <section id="cats"></section>
 
+    <!-- FOOTER -->
     <footer class="foot" id="foot"></footer>
+
   </main>
 
+  <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="site.js"></script>
@@ -185,13 +489,21 @@
       return document.getElementById(id);
     };
 
+    /* ===== TYPING EFFECT ===== */
+
     function startTyper(TITLE) {
       const el = $("typer");
+
+      if (!el) return;
+
       el.innerHTML = "";
+
       const t = document.createTextNode("");
+
       const cur = document.createElement("span");
       cur.className = "cursor";
       cur.textContent = "|";
+
       el.appendChild(t);
       el.appendChild(cur);
 
@@ -202,23 +514,31 @@
         if (!del) {
           i++;
           t.textContent = TITLE.slice(0,i);
+
           if (i >= TITLE.length) {
             del = true;
             return setTimeout(tick,2800);
           }
+
           setTimeout(tick,110);
+
         } else {
           i--;
           t.textContent = TITLE.slice(0,i);
+
           if (i <= 0) {
             del = false;
             return setTimeout(tick,700);
           }
+
           setTimeout(tick,30);
         }
       }
+
       tick();
     }
+
+    /* ===== GAME LINKS ===== */
 
     const GAMES = [
       {
@@ -237,23 +557,36 @@
 
     function drawGames() {
       const box = $("games");
+
+      if (!box) return;
+
+      box.replaceChildren();
+
       GAMES.forEach(function(g) {
         const a = document.createElement("a");
+
         a.className = "quick-card";
         a.href = g.link;
 
         const img = document.createElement("img");
+
         img.src = g.img;
         img.alt = g.name;
+        img.loading = "lazy";
+
         img.onerror = function() {
           this.style.display = "none";
         };
 
         const info = document.createElement("div");
+        info.className = "quick-info";
+
         const name = document.createElement("b");
         name.textContent = g.name;
+
         const desc = document.createElement("small");
         desc.textContent = g.descr;
+
         info.append(name,desc);
 
         const arrow = document.createElement("span");
@@ -261,40 +594,66 @@
         arrow.textContent = "›";
 
         a.append(img,info,arrow);
+
         box.appendChild(a);
       });
     }
 
+    /* ===== SALES COUNTER ===== */
+
     function animateCounter(target) {
       const el = $("salesCounter");
+
+      if (!el) return;
+
+      target = Number(target) || 0;
+
       const duration = 1200;
       const start = performance.now();
 
       function frame(now) {
-        const progress = Math.min((now-start)/duration,1);
-        el.textContent = Math.floor(target*progress).toLocaleString("en-US");
-        if(progress < 1) requestAnimationFrame(frame);
+        const progress = Math.min(
+          (now-start)/duration,
+          1
+        );
+
+        el.textContent = Math.floor(
+          target*progress
+        ).toLocaleString("en-US");
+
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+        }
       }
+
       requestAnimationFrame(frame);
     }
+
+    /* ===== SALES TICKER ===== */
 
     function drawTicker(rows) {
       const track = $("tickerTrack");
 
-      if(!rows.length) {
+      if (!track) return;
+
+      if (!rows.length) {
         track.innerHTML =
           '<div class="ticker-item">ຍັງບໍ່ມີປະຫວັດການຂາຍ</div>';
+
         return;
       }
 
       const items = rows.map(function(x) {
         const date = new Date(x.sold_at);
-        const dateText = date.toLocaleString("lo-LA",{
-          day:"2-digit",
-          month:"2-digit",
-          hour:"2-digit",
-          minute:"2-digit"
-        });
+
+        const dateText = isNaN(date.getTime())
+          ? ""
+          : date.toLocaleString("lo-LA",{
+              day:"2-digit",
+              month:"2-digit",
+              hour:"2-digit",
+              minute:"2-digit"
+            });
 
         const item = document.createElement("div");
         item.className = "ticker-item";
@@ -303,7 +662,8 @@
         name.textContent = x.product_name || "ສິນຄ້າ";
 
         const quantity = document.createElement("span");
-        quantity.textContent = "×" + Number(x.quantity || 0);
+        quantity.textContent =
+          "×" + Number(x.quantity || 0);
 
         const time = document.createElement("span");
         time.textContent = dateText;
@@ -313,6 +673,7 @@
         sep.textContent = "◆";
 
         item.append(name,quantity,time,sep);
+
         return item;
       });
 
@@ -331,26 +692,90 @@
       track.replaceChildren(group1,group2);
     }
 
+    /* ===== LOAD SALES ===== */
+
     async function loadSales(totalSold) {
       animateCounter(totalSold);
 
-      const r = await db.from("sales_history")
-        .select("product_name,quantity,unit_price,sold_at")
-        .order("sold_at",{ascending:false})
-        .limit(100);
+      try {
+        const r = await db.from("sales_history")
+          .select("product_name,quantity,unit_price,sold_at")
+          .order("sold_at",{ascending:false})
+          .limit(100);
 
-      if(r.error) {
+        if (r.error) {
+          $("tickerTrack").textContent =
+            "ບໍ່ສາມາດໂຫຼດປະຫວັດການຂາຍ";
+
+          console.error(r.error);
+          return;
+        }
+
+        drawTicker(r.data || []);
+
+      } catch(e) {
         $("tickerTrack").textContent =
           "ບໍ່ສາມາດໂຫຼດປະຫວັດການຂາຍ";
-        console.error(r.error);
-        return;
+
+        console.error(e);
+      }
+    }
+
+    /* ===== CREATE CATEGORY CARD ===== */
+
+    function createCategoryCard(x,count) {
+      const card = document.createElement("article");
+      card.className = "cat";
+
+      if (x.img) {
+        const ban = document.createElement("div");
+        ban.className = "ban";
+
+        const img = document.createElement("img");
+
+        img.src = x.img;
+        img.alt = x.name || "";
+        img.loading = "lazy";
+
+        img.onerror = function() {
+          ban.style.display = "none";
+        };
+
+        ban.appendChild(img);
+        card.appendChild(ban);
       }
 
-      drawTicker(r.data || []);
+      const title = document.createElement("div");
+      title.className = "ctitle";
+      title.textContent = x.name || "ບໍ່ມີຊື່";
+
+      const desc = document.createElement("div");
+      desc.className = "ccount";
+
+      desc.textContent =
+        (x.descr || "") +
+        " · ມີສິນຄ້າ " +
+        count +
+        " ລາຍການ";
+
+      const link = document.createElement("a");
+
+      link.href =
+        "category.html?c=" +
+        encodeURIComponent(x.id);
+
+      link.textContent = "ເບິ່ງສິນຄ້າ →";
+
+      card.append(title,desc,link);
+
+      return card;
     }
+
+    /* ===== MAIN LOAD ===== */
 
     async function boot() {
       setupCommon();
+
       drawGames();
 
       $("heroSub").textContent = SITE.heroSub;
@@ -362,8 +787,10 @@
 
       const msg = $("catMsg");
 
-      if(!db) {
-        msg.textContent = "ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ config.js";
+      if (!db) {
+        msg.textContent =
+          "ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ config.js";
+
         return;
       }
 
@@ -373,22 +800,35 @@
           .order("sort")
           .order("created_at");
 
-        const p = await db.from("products").select("*");
+        const p = await db.from("products")
+          .select("*");
 
-        if(c.error || p.error) {
-          msg.textContent = "ໂຫຼດຂໍ້ມູນບໍ່ໄດ້ ລອງໃໝ່ພາຍຫຼັງ";
+        if (c.error || p.error) {
+          msg.textContent =
+            "ໂຫຼດຂໍ້ມູນບໍ່ໄດ້ ລອງໃໝ່ພາຍຫຼັງ";
+
+          console.error(c.error || p.error);
+
           return;
         }
 
         const categories = c.data || [];
         const products = p.data || [];
 
-        if(!categories.length) {
-          msg.textContent = "ຍັງບໍ່ມີໝວດສິນຄ້າ";
+        const box = $("cats");
+
+        box.replaceChildren();
+
+        if (!categories.length) {
+          msg.textContent =
+            "ຍັງບໍ່ມີໝວດສິນຄ້າ";
+
           $("sCat").textContent = "0";
           $("sProd").textContent = "0";
           $("sSold").textContent = "0";
+
           animateCounter(0);
+
           return;
         }
 
@@ -398,69 +838,43 @@
           return !q.hidden;
         });
 
-        $("sCat").textContent = categories.length;
+        $("sCat").textContent =
+          categories.length.toLocaleString("en-US");
 
-        $("sProd").textContent = visible.filter(function(q) {
-          return Number(q.stock) > 0;
-        }).length;
+        $("sProd").textContent =
+          visible.filter(function(q) {
+            return Number(q.stock) > 0;
+          }).length.toLocaleString("en-US");
 
         const totalSold = products.reduce(function(sum,q) {
           return sum + (Number(q.sold) || 0);
         },0);
 
-        $("sSold").textContent = totalSold.toLocaleString("en-US");
+        $("sSold").textContent =
+          totalSold.toLocaleString("en-US");
 
         await loadSales(totalSold);
-
-        const box = $("cats");
 
         categories.forEach(function(x) {
           const count = visible.filter(function(q) {
             return String(q.category_id) === String(x.id);
           }).length;
 
-          const card = document.createElement("article");
-          card.className = "cat";
-
-          if(x.img) {
-            const ban = document.createElement("div");
-            ban.className = "ban";
-
-            const img = document.createElement("img");
-            img.src = x.img;
-            img.alt = x.name || "";
-            img.onerror = function() {
-              ban.style.display = "none";
-            };
-
-            ban.appendChild(img);
-            card.appendChild(ban);
-          }
-
-          const title = document.createElement("div");
-          title.className = "ctitle";
-          title.textContent = x.name || "ບໍ່ມີຊື່";
-
-          const desc = document.createElement("div");
-          desc.className = "ccount";
-          desc.textContent =
-            (x.descr || "") + " · ມີສິນຄ້າ " + count + " ລາຍການ";
-
-          const link = document.createElement("a");
-          link.href = "category.html?c=" + encodeURIComponent(x.id);
-          link.textContent = "ເບິ່ງສິນຄ້າ →";
-
-          card.append(title,desc,link);
-          box.appendChild(card);
+          box.appendChild(
+            createCategoryCard(x,count)
+          );
         });
 
       } catch(e) {
-        msg.textContent = "ໂຫຼດຂໍ້ມູນບໍ່ໄດ້ ລອງໃໝ່ພາຍຫຼັງ";
+        msg.textContent =
+          "ໂຫຼດຂໍ້ມູນບໍ່ໄດ້ ລອງໃໝ່ພາຍຫຼັງ";
+
         console.error(e);
       }
     }
 
     boot();
   </script>
+
 </body>
 </html>
